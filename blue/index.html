@@ -499,6 +499,32 @@ body.roommode #room{font-size:15px}
 .allgrid .rh span{font-size:1.5cqw}
 .allgrid .cell{background:#0f2440;border:.15cqw solid #1d3d5f;border-top:.3cqw solid var(--p);border-radius:.7cqw;padding:.45cqw .5cqw;overflow:auto}
 /* ===== CINEMATIC INTRO ===== */
+.real{position:absolute;inset:0;z-index:205;background:radial-gradient(ellipse at 30% 20%,#14284a,#030a14 70%);display:flex;flex-direction:column;padding:2cqw 3cqw 1.2cqw;animation:ifade .4s ease}
+.real h2{margin:0;font:900 3.2cqw/1 'Space Grotesk',sans-serif;color:var(--gold);letter-spacing:.2cqw}
+.real h2 small{display:block;font-size:1.05cqw;letter-spacing:.35cqw;color:#ff8a8a;margin-bottom:.5cqw}
+.r-main{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:2cqw;margin-top:1.4cqw}
+.r-tl{position:relative;display:flex;flex-direction:column;gap:.75cqw;padding-left:2cqw}
+.r-tl::before{content:'';position:absolute;left:.55cqw;top:.6cqw;bottom:.6cqw;width:.25cqw;background:linear-gradient(#2fa6ff,#ff4d5a)}
+.r-it{position:relative;background:rgba(16,35,58,.85);border:.15cqw solid #24476b;border-radius:.8cqw;padding:.65cqw 1cqw;opacity:.12;transform:translateX(1cqw);transition:all .5s}
+.r-it.on{opacity:1;transform:none}
+.r-it.now{border-color:var(--gold);box-shadow:0 0 1.4cqw rgba(255,204,77,.25)}
+.r-it::before{content:'';position:absolute;left:-1.85cqw;top:.9cqw;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--dot,#2fa6ff);box-shadow:0 0 .8cqw var(--dot,#2fa6ff)}
+.r-it b{display:block;font-size:1.25cqw;color:#fff}
+.r-it span{font-size:1.05cqw;color:#b9d3ee;line-height:1.35}
+.r-it em{font-style:normal;color:var(--dot,#2fa6ff);font-weight:800;font-size:.95cqw;letter-spacing:.12cqw;margin-right:.6cqw}
+.r-side{display:flex;flex-direction:column;gap:1cqw}
+.r-box{border-radius:1cqw;padding:1.1cqw 1.3cqw;opacity:.12;transition:opacity .5s}
+.r-box.on{opacity:1}
+.r-box h3{margin:0 0 .5cqw;font-size:1.3cqw;letter-spacing:.15cqw}
+.r-box p,.r-box li{font-size:1.1cqw;line-height:1.4;color:#e6f2ff;margin:0}
+.r-box ul{margin:0;padding-left:1.3cqw}
+.r-num{display:flex;gap:1cqw}
+.r-num div{flex:1;text-align:center;background:rgba(255,77,90,.12);border:.15cqw solid #ff4d5a;border-radius:.8cqw;padding:.6cqw}
+.r-num b{display:block;font-size:2.4cqw;color:#ff6b6b;font-weight:900}
+.r-num small{font-size:.9cqw;color:#ffc2c2}
+.r-bar{display:flex;align-items:center;gap:.8cqw;margin-top:1cqw;font-size:.85cqw;color:#6f8fb0}
+.r-bar button{background:#10233a;border:.15cqw solid #24476b;color:var(--text);border-radius:.5cqw;padding:.4cqw .9cqw;font-size:1.05cqw;font-weight:700;cursor:pointer}
+.r-bar button.x{border-color:#ff8a8a;color:#ffb0b0}
 .vintro{position:absolute;inset:0;z-index:210;background:#000;display:flex;flex-direction:column;animation:ifade .4s ease}
 .vintro video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000;cursor:pointer}
 .v-bar{flex:none;display:flex;align-items:center;gap:.7cqw;padding:.7cqw 1.4cqw;background:rgba(2,8,15,.95);border-top:.15cqw solid #24476b;transition:opacity .4s}
@@ -911,6 +937,7 @@ function render(){
   if(S.overlay==='rooms') drawQRs();
   if(IN.el) $('#stage').appendChild(IN.el);
   if(VI.el) $('#stage').appendChild(VI.el);
+  if(RC.el) $('#stage').appendChild(RC.el);
 }
 
 /* ---------- spin ---------- */
@@ -1117,8 +1144,10 @@ function consoleHTML(){
     const d=!S.winner;
     acts+=G('REVEAL',SAY('decided','🔍 Decision')+A('1 · ⚖️ Impact','reveal','impact',{on:S.holo==='impact',dis:d})+A('2 · 📰 Headline','reveal','news',{on:S.holo==='news',dis:d})+A('3 · 🔨 Stamp','reveal','stamp',{on:S.holo==='stamp',dis:d,c:'var(--bad)'})+A('📋 Compare','reveal','compare',{on:S.holo==='compare',dis:d})+A('✖ Hide','reveal','',{dis:d}));
     if(d) acts+=G('',`<span class="cue">Lock a vote first.</span>`+A('🗳 Go to vote','phase','4',{c:'var(--gold)'}));
+    acts+=G('REALITY',A('📰 The real case','real','',{c:'#ff6b6b'}));
   }
   if(ph==='debrief'){
+    acts+=G('REALITY',A('📰 The real case','real','',{c:'#ff6b6b'}));
     acts+=G('QUESTIONS',DEBRIEF.map((q,i)=>A('Q'+(i+1),'dq',i,{on:S.dq===i,title:q})).join(''));
     acts+=G('',A('▦ Our 4 cards','present','all',{on:S.present==='all',c:'#d9f1ff'})+SAY('takeaway','💡 Takeaway')+A('🔁 New round','newRound','',{c:'var(--good)'})+A('🏠 Title','home'));
   }
@@ -1164,6 +1193,7 @@ function act(a,x){
    case 'start': S.title=false; unlockAudio(); setPhase(S.seated?'case':'spin'); break;
    case 'menu': S.overlay='menu'; break;
    case 'intro': vidOpen(); return;
+   case 'real': realOpen(); return;
    case 'introVoice': IN.voice='rec'; introOpen().then(()=>{ if(Object.keys(VCACHE).length){ IN.voice='rec'; introUI(); } }); return;
    case 'testfill': testFill(); S.title=false; setPhase('present'); S.present='all'; break;
    case 'view': S.overlay=null; switchView(x); return;
@@ -1624,6 +1654,42 @@ function introNext(){
 }
 document.addEventListener('keydown',e=>{ if(!IN.on||ROOMMODE()||IN.studio) return; e.stopImmediatePropagation(); e.preventDefault();
   if(e.key==='ArrowRight'||e.key==='Enter') introNext(); else if(e.key==='ArrowLeft') introCtl('prev'); else if(e.key===' ') introCtl('play'); else if(e.key==='Escape') introClose(); },true);
+
+/* =====================================================================
+   📰 THE REAL CASE (after the game) – click / → reveals step by step
+   ===================================================================== */
+const REAL_STEPS=[
+ {d:'#2fa6ff', when:'JUN 2021', t:'The fund is launched', x:'DWS launches “DWS Concept ESG Blue Economy” with WWF Germany as partner – it should invest in companies that help protect the oceans.'},
+ {d:'#ffcc4d', when:'AUG 2021', t:'A whistleblower speaks up', x:'Desiree Fixler, DWS’s former Chief Sustainability Officer, goes public: DWS made its ESG investments look greener than they were.'},
+ {d:'#ff8c42', when:'MEDIA', t:'Journalists check the ocean fund', x:'Reports (ARD/Tagesschau) criticise holdings like Royal Caribbean, Coca-Cola and Drax – and say WWF depends on DWS money. Drax was reportedly sold later.'},
+ {d:'#ff4d5a', when:'2022', t:'Police raid – the CEO resigns', x:'Prosecutors and police search DWS in Frankfurt. CEO Asoka Wöhrmann steps down.'},
+ {d:'#ff4d5a', when:'SEP 2023', t:'USA: $19 million penalty', x:'The US regulator SEC fines DWS for misleading ESG statements – at the time the biggest greenwashing penalty ever.'},
+ {d:'#ff4d5a', when:'APR 2025', t:'Germany: €25 million fine', x:'Frankfurt prosecutors: between 2020 and 2023 DWS presented itself as greener than it really was.'},
+];
+const RC={el:null,step:0};
+function realHTML(){
+  const n=REAL_STEPS.length, k=RC.step;
+  return `<h2><small>AFTER THE GAME · WHAT REALLY HAPPENED</small>📰 The real case: DWS × WWF</h2>
+  <div class="r-main"><div class="r-tl">${REAL_STEPS.map((s,i)=>`<div class="r-it ${i<k?'on':''} ${i===k-1?'now':''}" style="--dot:${s.d}"><b><em>${s.when}</em>${s.t}</b><span>${s.x}</span></div>`).join('')}</div>
+   <div class="r-side">
+    <div class="r-box ${k>n?'on':''}" style="background:rgba(255,77,90,.08);border:.15cqw solid #5a2430"><h3 style="color:#ff8a8a">💸 THE RESULT</h3>
+     <div class="r-num"><div><b>$19m</b><small>SEC · USA · 2023</small></div><div><b>€25m</b><small>Frankfurt · 2025</small></div></div>
+     <ul style="margin-top:.7cqw"><li>CEO resigned after the raid</li><li>Trust and reputation damaged – for DWS <i>and</i> WWF</li></ul></div>
+    <div class="r-box ${k>n+1?'on':''}" style="background:rgba(255,204,77,.08);border:.15cqw solid #5a4a20"><h3 style="color:var(--gold)">🔍 COMPARE WITH OUR VOTE</h3>
+     <p>DWS did <b>not</b> sell everything (C). It kept the fund and promised to <b>engage</b> the companies together with WWF – closest to <b>Option B</b>. But the greenwashing still cost millions.</p>
+     <p style="margin-top:.5cqw;color:#ffe9a8"><b>Lesson:</b> a green label is a promise – if it isn’t true, it becomes a risk.</p></div>
+   </div></div>
+  <div class="r-bar"><button data-r="prev">◀</button><button data-r="next">▶ Next (→)</button><button data-r="all">Show all</button><span style="flex:1">Sources: Tagesschau/DAS INVESTMENT (fund holdings), SEC 2023, Frankfurt prosecutors 2025 (Reuters, Bloomberg, IPE)</span><button data-r="close" class="x">✖ Close</button></div>`;
+}
+function realDraw(){ if(RC.el) RC.el.innerHTML=realHTML(); }
+function realOpen(){ if(RC.el) return; S.pf=null; S.speech=null; render(); RC.step=0; const el=document.createElement('div'); el.className='real'; $('#stage').appendChild(el); RC.el=el;
+  el.addEventListener('click',e=>{ const b=e.target.closest('[data-r]'); e.stopPropagation(); if(!b){ realCtl('next'); return; } realCtl(b.dataset.r); }); realDraw(); }
+function realCtl(a){ const max=REAL_STEPS.length+2;
+  if(a==='close'){ RC.el&&RC.el.remove(); RC.el=null; render(); return; }
+  if(a==='next') RC.step=Math.min(max,RC.step+1); else if(a==='prev') RC.step=Math.max(0,RC.step-1); else if(a==='all') RC.step=max;
+  realDraw(); }
+document.addEventListener('keydown',e=>{ if(!RC.el||ROOMMODE()) return; e.stopImmediatePropagation(); e.preventDefault();
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter') realCtl('next'); else if(e.key==='ArrowLeft') realCtl('prev'); else if(e.key==='Escape') realCtl('close'); },true);
 
 /* =====================================================================
    🎬 INTRO VIDEO (intro.mp4 next to index.html) – falls back to the text intro
